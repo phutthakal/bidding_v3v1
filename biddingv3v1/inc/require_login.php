@@ -1,0 +1,7 @@
+<?php
+require __DIR__.'/session.php';
+if (empty($_SESSION['user_id'])) {
+  http_response_code(401);
+  exit('UNAUTHORIZED');
+}
+$authUserId = (int)$_SESSION['user_id'];
